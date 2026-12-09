@@ -1,0 +1,17 @@
+.env
+*.log
+nohup.out
+__pycache__/
+*.pyc
+*.swp
+*.swo
+*.bak*
+.DS_Store
+# data and third-party code live outside the repository (see docs/DATA.md)
+web/static/shape_zips/
+*.nc
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg

@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Martian Surface/Atmosphere Web Interface
+#   web       Flask front-end + on-demand analysis scripts
+#   opendap   Apache reverse proxy (AJP) for Hyrax
+#   hyrax     Hyrax OPeNDAP server serving the GCM output
+#   mapserver MapServer (WMS/WFS) serving the maps and shapefiles
+#   pipeline  offline processing (profile "pipeline", not started by default)
+#
+# Quick start:  cp .env.example .env  &&  docker compose up -d --build
+# Behind Traefik (production): add  -f docker-compose.traefik.yml
+
+name: mars-web
+
+services:
+  web:
+    build: ./web
+    restart: unless-stopped
+    environment:
+      OPENDAP_URL: ${OPENDAP_URL}
+      MAPSERVER_URL: ${MAPSERVER_URL}
+    volumes:
+      - ${PLOTS_PATH}:/data:rw
+      - ${SHAPE_ZIPS_PATH}:/app/static/shape_zips:ro
+      - web-logs:/log
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${WEB_PORT:-8000}:8000"
+
+  opendap:
+    build:
+      context: ./opendap
+      args:
+        OPENDAP_HOST: ${OPENDAP_HOST}
+    restart: unless-stopped
+    depends_on:
+      - hyrax
+    volumes:
+      - opendap-logs:/var/log/apache2
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${OPENDAP_PORT:-8082}:80"
+
+  hyrax:
+    image: opendap/hyrax:1.16.8
+    restart: unless-stopped
+    expose:
+      - "8009"
+    volumes:
+      - ${SIMS_PATH}:/usr/share/hyrax:ro
+      - ./hyrax/conf:/home/tomcat/apache-tomcat-9.0.65/conf:ro
+      - ./hyrax/conf/olfs.xml:/home/tomcat/apache-tomcat-9.0.65/webapps/opendap/WEB-INF/conf/olfs.xml:ro
+      - ./hyrax/conf/viewers.xml:/home/tomcat/apache-tomcat-9.0.65/webapps/opendap/WEB-INF/conf/viewers.xml:ro
+      - hyrax-logs:/home/tomcat/apache-tomcat-9.0.65/logs
+
+  mapserver:
+    build:
+      context: ./mapserver
+      args:
+        MAPSERVER_HOST: ${MAPSERVER_HOST}
+    platform: linux/amd64
+    restart: unless-stopped
+    volumes:
+      - ${SHAPES_PATH}:/data:ro
+      - ${MAPS_PATH}:/opt/mapserver/maps:ro
+      - mapserver-logs:/var/log/apache2
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${MAPSERVER_PORT:-8081}:80"
+
+  pipeline:
+    build: ./pipeline
+    profiles: ["pipeline"]
+    environment:
+      JOBS: ${PIPELINE_JOBS:-4}
+      DASK_WORKERS: ${PIPELINE_JOBS:-4}
+    volumes:
+      - ${SIMS_PATH}:/sims:ro
+      - ${PLOTS_PATH}:/plots:rw
+      - ${SHAPES_PATH}:/shapes:rw
+      - ${SHAPE_ZIPS_PATH}:/shape_zips:rw
+      - ${MAPS_PATH}:/maps:rw
+      - pipeline-logs:/logs
+
+volumes:
+  web-logs:
+  opendap-logs:
+  hyrax-logs:
+  mapserver-logs:
+  pipeline-logs:

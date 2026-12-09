@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2025-2026 Fabio Massimo Grasso and co-authors
+# Part of the Martian Surface/Atmosphere Web Interface (see LICENSE).
+<Directory /var/www>
+    Require all granted
+</Directory>
+
+<VirtualHost *:80>
+    ServerName ${OPENDAP_HOST}
+    ServerAdmin webmaster@${OPENDAP_HOST}
+    DocumentRoot /var/www/
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>

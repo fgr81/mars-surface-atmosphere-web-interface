@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below (and the associated paper)."
+title: "Martian Surface/Atmosphere Web Interface"
+type: software
+version: 1.0.0
+date-released: 2026-11-30   # TODO: set to the release date
+license: GPL-3.0-or-later
+url: "https://mars.le.isac.cnr.it"
+# TODO after creating the GitHub repository:
+# repository-code: "https://github.com/<owner>/mars-surface-atmosphere-web-interface"
+# TODO after the first Zenodo release (use the concept DOI):
+# doi: "10.5281/zenodo.XXXXXXX"
+abstract: >-
+  Web interface and processing pipeline to explore Martian surface/atmosphere
+  aeolian transport from Mars GCM output: sand-flux parameterizations (Kok 2010;
+  Martin & Kok 2017 / Rubanenko et al. 2023), resultant drift direction,
+  bed-instability and elongation bedform orientations, served through
+  Flask, OPeNDAP (Hyrax) and MapServer.
+keywords:
+  - Mars
+  - aeolian
+  - sand flux
+  - dunes
+  - global climate model
+  - web interface
+authors:
+  # Order and affiliations as in the manuscript.
+  - family-names: Grasso
+    given-names: Fabio Massimo
+    email: fabiomassimo.grasso@cnr.it
+    affiliation: "CNR-ISAC, Unit of Lecce, Lecce, Italy"
+  - family-names: Silvestro
+    given-names: Simone
+    affiliation: "Osservatorio Astronomico di Capodimonte, INAF, Napoli, Italy"
+  - family-names: Rizza
+    given-names: Umberto
+    affiliation: "CNR-ISAC, Unit of Lecce, Lecce, Italy"
+  - family-names: Vaz
+    given-names: David Alegre
+    affiliation: "CITEUC, University of Coimbra, Coimbra, Portugal; Osservatorio Astronomico di Capodimonte, INAF, Napoli, Italy"
+  - family-names: Kahre
+    given-names: Melinda A.
+    affiliation: "NASA Ames Research Center, Moffett Field, CA, USA"
+  - family-names: Fenton
+    given-names: Lori
+    affiliation: "SETI Institute, Mountain View, CA, USA"

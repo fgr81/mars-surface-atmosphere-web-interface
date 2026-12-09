@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Production overlay: publish the services through an existing Traefik instance
+# (external Docker network "http", entrypoint "websecure", resolver "lets-encrypt").
+#   docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d --build
+# Requires Docker Compose >= 2.24 (uses !reset).
+
+services:
+  web:
+    ports: !reset []
+    networks: [default, http]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=http
+      - traefik.http.routers.mars-web.entrypoints=websecure
+      - traefik.http.routers.mars-web.rule=Host(`${WEB_HOST}`)
+      - traefik.http.routers.mars-web.tls.certresolver=lets-encrypt
+      - traefik.http.services.mars-web.loadbalancer.server.port=8000
+
+  opendap:
+    ports: !reset []
+    networks: [default, http]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=http
+      - traefik.http.routers.mars-opendap.entrypoints=websecure
+      - traefik.http.routers.mars-opendap.rule=Host(`${OPENDAP_HOST}`)
+      - traefik.http.routers.mars-opendap.tls.certresolver=lets-encrypt
+      - traefik.http.services.mars-opendap.loadbalancer.server.port=80
+
+  hyrax:
+    labels:
+      - traefik.enable=false
+
+  mapserver:
+    ports: !reset []
+    networks: [default, http]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=http
+      - traefik.http.routers.mars-mapserver.entrypoints=websecure
+      - traefik.http.routers.mars-mapserver.rule=Host(`${MAPSERVER_HOST}`)
+      - traefik.http.routers.mars-mapserver.tls.certresolver=lets-encrypt
+      - traefik.http.services.mars-mapserver.loadbalancer.server.port=80
+
+networks:
+  http:
+    external: true

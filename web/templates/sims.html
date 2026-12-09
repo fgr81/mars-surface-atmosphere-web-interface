@@ -1,0 +1,41 @@
+{#
+SPDX-License-Identifier: GPL-3.0-or-later
+Copyright (C) 2025-2026 Fabio Massimo Grasso and co-authors
+Part of the Martian Surface/Atmosphere Web Interface (see LICENSE).
+#}
+{% extends "base.html" %}
+
+{% block title %}Home - EMM Project{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <!-- Header Section -->
+    <div class="text-center mb-4">
+	<a href="{{ url_for('home') }}" >
+        	<img src="{{ url_for('static', filename='images/msawi_logo_bn.png') }}" alt="Mars Surface Atmosphere Web Interface" class="mb-4" style="max-width: 150px;">
+	</a>
+        <h1 class="display-5 fw-bold">Martian Surface/Atmosphere Web Interface</h1>
+	<p><a href="{{ config.OPENDAP_URL }}" target="_blank">Access data by OPeNDAP</a></p>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Case</th>
+                    <th>Air pressure</th>
+                    <th>Axial obliquity</th>
+                    <th>Eccentricity</th>
+                    <th>Lₚ</th>
+                    <th>Time period</th>
+                    <th>Purpose of sensitivity test</th>
+                </tr>
+            </thead>
+            <tbody>
+		    <tr><td>00</td><td>7 mbar</td><td>25.2193°</td><td>0.093379</td><td>250.925°</td><td>Present</td><td>Control</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+{% endblock %}

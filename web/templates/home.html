@@ -1,0 +1,89 @@
+{#
+SPDX-License-Identifier: GPL-3.0-or-later
+Copyright (C) 2025-2026 Fabio Massimo Grasso and co-authors
+Part of the Martian Surface/Atmosphere Web Interface (see LICENSE).
+#}
+{% extends "base.html" %}
+
+{% block title %}Home - EMM Project{% endblock %}
+
+{% block content %}
+<section class="title text-center py-5">
+    <h1 class="display-4">Martian Surface/Atmosphere Web Interface</h1>            
+</section>
+<section class="presentation container py-5">
+    <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-4 text-center">
+            <img src="{{ url_for('static', filename='images/msawi_logo_bn.png') }}" 
+                 alt="Mars Surface Atmosphere Web Interface" 
+                 class="img-fluid mb-4" style="max-height: 200px;">
+        </div>
+        <!-- Text Content -->
+        <div class="col-md-8">
+            <p>
+                Welcome to this innovative platform that transforms data from NASA Ames General Circulation Model (GCM) into valuable insights on the interaction between atmospheric flows and surface materials on Mars. This interface enables users to:
+            </p>
+            <ul>
+                <li>Analyze sand flux directions and dune orientations.</li>
+                <li>Examine dune orientation under high sand availability (bed instability mode).</li>
+                <li>Study dune alignment under limited sand availability and complex flow patterns (finger mode).</li>
+                <li>Adjust key planetary parameters like obliquity, eccentricity, and atmospheric pressure to explore long-term climatic changes.</li>
+            </ul>
+            <p>
+                Designed for the scientific community, this platform offers a powerful tool to test atmospheric models and enhance our understanding of Martian local geology.
+            </p>
+	    <div class="d-flex gap-2 mt-3 w-100">
+                <style>
+        .btn-mars1 {
+            background-color: #C1440E;
+            color: white;
+            border-color: #C1440E;
+        }
+        .btn-mars1:hover {
+            background-color: #A53A0C;
+            color: white;
+            border-color: #A53A0C;
+        }
+        .btn-mars2 {
+            background-color: #6D597A;
+            color: white;
+            border-color: #C1440E;
+        }
+        .btn-mars2:hover {
+            background-color: #A53A0C;
+            color: white;
+            border-color: #A53A0C;
+        }
+        .btn-mars3 {
+            background-color: #3A5A78;
+            color: white;
+            border-color: #C1440E;
+        }
+        .btn-mars3:hover {
+            background-color: #A53A0C;
+            color: white;
+            border-color: #A53A0C;
+        }
+                </style>
+                <button onclick="window.location.href='{{ url_for('map') }}'" class="btn btn-mars1 btn-lg flex-grow-1">
+                    Aeolian Dynamics Map
+               	</button>
+                <button onclick="window.location.href='{{ url_for('analysis') }}'" class="btn btn-mars2 btn-lg flex-grow-1">
+                    Plot Tool
+                </button>
+                <button onclick="window.location.href='{{ url_for('simulations') }}'" class="btn btn-mars3 btn-lg flex-grow-1">
+                    Simulations Archive
+                </button>
+            </div>
+	    <div style="margin-top: 2rem; padding: 1rem; background-color: #f0f0f0; border-left: 4px solid #003366; border-radius: 10px;">
+                <p style="margin: 0; font-size: 1rem; color: #333;">
+                    If you're interested in directly visualizing the output of the Mars GCM reference simulation, you can visit the
+                        <a href="https://data.nas.nasa.gov/mcmc/portals/web-interface" target="_blank" style="color: #005a9c; text-decoration: none;">NASA Ames web interface</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

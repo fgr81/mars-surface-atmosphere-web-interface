@@ -1,0 +1,173 @@
+{#
+SPDX-License-Identifier: GPL-3.0-or-later
+Copyright (C) 2025-2026 Fabio Massimo Grasso and co-authors
+Part of the Martian Surface/Atmosphere Web Interface (see LICENSE).
+#}
+{% extends "base.html" %}
+
+{% block title %}Home - EMM Project{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="text-center mb-5">
+        <a href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='images/msawi_logo_bn.png') }}" alt="Mars Surface Atmosphere Web Interface" class="mb-4" style="max-width: 150px;">
+        </a>
+        <h1 class="display-5 fw-bold">Martian Surface/Atmosphere Web Interface</h1>
+    </div>
+
+    <form id="bedinstability-form" class="needs-validation" novalidate>
+        <div class="row g-3 mb-4">
+            <div class="col-md-12">
+                <label for="simulation" class="form-label">Simulation:</label>
+                <select id="simulation" name="simulation" class="form-select" required>
+                    <option value="00">00</option>
+                </select>
+            </div>
+
+            <div class="col-md-12">
+                <label for="flux" class="form-label">Flux Model:</label>
+                <select id="flux" name="flux" class="form-select" required>
+                    <option value="kok_2010">Kok 2010</option>
+                    <option value="rubanenko_2023">Martin and Kok 2017</option>
+                </select>
+            </div>
+
+            <div class="col-md-12" id="threshold-container" style="display: none;">
+                <label for="threshold" class="form-label">Threshold:</label>
+                <select id="threshold" class="form-select form-select-sm">
+                    <option value="0.001">0.001</option>
+                    <option value="0.005">0.005</option>
+                    <option value="0.01" selected>0.01 (Default)</option>
+                    <option value="0.02">0.02</option>
+                    <option value="0.03">0.03</option>
+                    <option value="0.04">0.04</option>
+                    <option value="0.05">0.05</option>
+                    <option value="0.06">0.06</option>
+                    <option value="0.07">0.07</option>
+                    <option value="0.08">0.08</option>
+                    <option value="0.09">0.09</option>
+                    <option value="0.1">0.1</option>
+                </select>
+            </div>
+
+            <div class="col-md-12">
+                <label for="gamma" class="form-label">Gamma:</label>
+                <input type="number" id="gamma" name="gamma" class="form-control" required step="any" value="1.6">
+            </div>
+
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <label for="lat" class="form-label">Latitude:</label>
+                    <input type="number" id="lat" name="lat" class="form-control bold-border" required step="0.01" value="0.0">
+                </div>
+                <div class="col-md-6">
+                    <label for="lon" class="form-label">Longitude [-180°, 180°]:</label>
+                    <input type="number" id="lon" name="lon" class="form-control bold-border" required step="0.01" value="0.0">
+                </div>
+            </div>
+        </div>
+
+        <div class="d-grid">
+            <button type="submit" id="button_generate_plot" class="btn btn-primary btn-lg"><b>Generate Plot</b></button>
+        </div>
+    </form>
+
+    <div id="loading-message" class="text-center mt-4" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2">Generating plots, please wait...</p>
+    </div>
+
+    <div class="row mt-5 justify-content-center">
+        <div class="col-md-8 text-center" id="plot"></div>
+    </div> 
+
+    <div id="reload-button-container"></div>
+
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const form = document.getElementById('bedinstability-form');
+    const loadingMessage = document.getElementById('loading-message');
+    const submitButton = document.getElementById('button_generate_plot');
+    const plotContainer = document.getElementById('plot');
+    const reloadContainer = document.getElementById('reload-button-container');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const simulation = document.getElementById('simulation').value;
+        const flux = document.getElementById('flux').value;
+        const threshold = document.getElementById('threshold').value;
+        const gamma = document.getElementById('gamma').value;
+        const lat = document.getElementById('lat').value;
+        const lon = document.getElementById('lon').value;
+
+        loadingMessage.style.display = 'block';
+        submitButton.style.display = 'none';
+        
+        plotContainer.innerHTML = '';
+        reloadContainer.innerHTML = '';
+
+        fetch('/generate_plot', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ simulation, flux, th: threshold, gamma, lat, lon }),
+        })
+        .then(response => response.json())
+        .then(data => {
+            loadingMessage.style.display = 'none';
+
+            plotContainer.innerHTML = `
+                <img class="img-fluid border rounded w-75 my-4" 
+                     src="data:image/svg+xml;base64,${data.plot}" 
+                     alt="Plot" />
+            `;
+
+            reloadContainer.innerHTML = `
+                <div class="text-center mt-4">
+                    <button class="btn btn-secondary btn-lg d-flex align-items-center gap-2 mx-auto" 
+                            onclick="prepareForNewPlot()">
+                        <i class="bi bi-arrow-clockwise"></i> Edit Parameters & Re-generate
+                    </button>
+                </div>
+            `;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            loadingMessage.style.display = 'none';
+            submitButton.style.display = 'block';
+            alert("Errore durante la generazione del plot.");
+        });
+    });
+
+    function prepareForNewPlot() {
+        plotContainer.innerHTML = '';
+        reloadContainer.innerHTML = '';
+        submitButton.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const fluxSelect = document.getElementById('flux');
+        const thresholdContainer = document.getElementById('threshold-container');
+
+        function toggleThresholdField() {
+            if (fluxSelect.value === 'rubanenko_2023') {
+                thresholdContainer.style.display = 'block';
+            } else {
+                thresholdContainer.style.display = 'none';
+            }
+        }
+
+        fluxSelect.addEventListener('change', toggleThresholdField);
+        toggleThresholdField();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{
+  "title": "Martian Surface/Atmosphere Web Interface",
+  "upload_type": "software",
+  "license": "GPL-3.0-or-later",
+  "description": "Web interface and processing pipeline to explore Martian surface/atmosphere aeolian transport from Mars GCM output: sand-flux parameterizations, resultant drift direction, bed-instability and elongation bedform orientations. Flask front-end, OPeNDAP (Hyrax) and MapServer, all deployable with Docker Compose.",
+  "keywords": [
+    "Mars",
+    "aeolian",
+    "sand flux",
+    "dunes",
+    "global climate model",
+    "web interface"
+  ],
+  "creators": [
+    {
+      "name": "Grasso, Fabio Massimo",
+      "affiliation": "CNR-ISAC, Unit of Lecce, Lecce, Italy"
+    },
+    {
+      "name": "Silvestro, Simone",
+      "affiliation": "Osservatorio Astronomico di Capodimonte, INAF, Napoli, Italy"
+    },
+    {
+      "name": "Rizza, Umberto",
+      "affiliation": "CNR-ISAC, Unit of Lecce, Lecce, Italy"
+    },
+    {
+      "name": "Vaz, David Alegre",
+      "affiliation": "CITEUC, University of Coimbra, Coimbra, Portugal; Osservatorio Astronomico di Capodimonte, INAF, Napoli, Italy"
+    },
+    {
+      "name": "Kahre, Melinda A.",
+      "affiliation": "NASA Ames Research Center, Moffett Field, CA, USA"
+    },
+    {
+      "name": "Fenton, Lori",
+      "affiliation": "SETI Institute, Mountain View, CA, USA"
+    }
+  ]
+}

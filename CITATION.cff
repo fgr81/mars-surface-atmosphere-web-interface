@@ -3,7 +3,7 @@ message: "If you use this software, please cite it using the metadata below (and
 title: "Martian Surface/Atmosphere Web Interface"
 type: software
 version: 1.0.0
-date-released: 2026-11-30   # TODO: set to the release date
+date-released: 2026-12-09
 license: GPL-3.0-or-later
 url: "https://mars.le.isac.cnr.it"
 repository-code: "https://github.com/fgr81/mars-surface-atmosphere-web-interface"

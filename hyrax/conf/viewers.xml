@@ -56,7 +56,7 @@
 
     <!--WebServiceHandler className="opendap.viewers.GodivaWebService" serviceId="godiva" >
         <applicationName>Godiva WMS GUI</applicationName>
-	<NcWmsService href="https://opendap.le.isac.cnr.it/ncWMS2/wms" base="/ncWMS2/wms" ncWmsDynamicServiceId="lds"/>
+	<NcWmsService href="https://opendap.mars.le.isac.cnr.it/ncWMS2/wms" base="/ncWMS2/wms" ncWmsDynamicServiceId="lds"/>
         <Godiva href="/ncWMS2/Godiva3.html" base="/ncWMS2/Godiva3.html"/>
     </WebServiceHandler-->
 

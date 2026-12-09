@@ -6,8 +6,7 @@ version: 1.0.0
 date-released: 2026-11-30   # TODO: set to the release date
 license: GPL-3.0-or-later
 url: "https://mars.le.isac.cnr.it"
-# TODO after creating the GitHub repository:
-# repository-code: "https://github.com/<owner>/mars-surface-atmosphere-web-interface"
+repository-code: "https://github.com/fgr81/mars-surface-atmosphere-web-interface"
 # TODO after the first Zenodo release (use the concept DOI):
 # doi: "10.5281/zenodo.XXXXXXX"
 abstract: >-
